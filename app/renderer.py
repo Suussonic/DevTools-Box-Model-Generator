@@ -27,6 +27,18 @@ def _alpha_fill(base: Image.Image, box, color_rgba: tuple) -> Image.Image:
     return Image.alpha_composite(base, layer)
 
 
+def _make_checkerboard(W: int, H: int, tile: int = 16) -> Image.Image:
+    """Retourne une image RGBA avec un damier gris/blanc (fond 'transparent')."""
+    light = (204, 204, 204, 255)
+    dark  = (153, 153, 153, 255)
+    img = Image.new("RGBA", (W, H))
+    px = img.load()
+    for y in range(H):
+        for x in range(W):
+            px[x, y] = light if ((x // tile) + (y // tile)) % 2 == 0 else dark
+    return img
+
+
 class BoxModelRenderer:
     """Génère l'image PIL du box model à partir d'un objet état."""
 
@@ -89,9 +101,13 @@ class BoxModelRenderer:
 
         `state` peut être n'importe quel objet ayant les attributs de BoxModelState.
         """
-        # Fond opaque en RGBA
-        bg = _parse_color(state.bg_color)[:3] + (255,)
-        img = Image.new("RGBA", (W, H), bg)
+        # Fond : transparent (alpha=0) ou couleur pleine
+        transparent = getattr(state, "bg_transparent", None)
+        if transparent is not None and transparent.get():
+            img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        else:
+            bg = _parse_color(state.bg_color)[:3] + (255,)
+            img = Image.new("RGBA", (W, H), bg)
         draw = ImageDraw.Draw(img)
 
         # Facteur d'échelle global (scale = 100 → ×1.0)

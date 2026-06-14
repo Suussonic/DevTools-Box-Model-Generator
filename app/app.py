@@ -13,7 +13,7 @@ except ImportError:
 
 from app.constants import C_BG, C_PANEL, C_SECTION, C_HEADER, C_FG, C_DIM, C_ACCENT, C_BTN
 from app.state import BoxModelState
-from app.renderer import BoxModelRenderer
+from app.renderer import BoxModelRenderer, _make_checkerboard
 from app.scrolled_frame import ScrolledFrame
 from app.ui_helpers import UIHelpersMixin
 from app.sections import SectionsMixin
@@ -146,6 +146,13 @@ class BoxModelApp(UIHelpersMixin, SectionsMixin):
             self.info_lbl.configure(text=f"{W} × {H} px")
 
             img   = self._renderer.render(self, W, H)
+
+            # Si fond transparent : composer sur un damier pour la prévisualisation
+            if self.bg_transparent.get():
+                checker = _make_checkerboard(W, H)
+                checker.paste(img, (0, 0), img)
+                img = checker
+
             scale = min((pw - 2) / W, (ph - 2) / H)
             pw2   = max(1, int(W * scale))
             ph2   = max(1, int(H * scale))

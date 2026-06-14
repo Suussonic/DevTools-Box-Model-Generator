@@ -10,6 +10,8 @@ class BoxModelState:
         self.canvas_h = tk.IntVar(value=720)
         # Fond gris foncé style DevTools dark
         self.bg_color = "#242424"
+        # Fond transparent (damier) — prévisualisation + export RGBA sans fond
+        self.bg_transparent = tk.BooleanVar(value=False)
         # Facteur d'échelle global (100 = taille réelle, 50 = moitié, 200 = double)
         self.scale = tk.IntVar(value=100)
 

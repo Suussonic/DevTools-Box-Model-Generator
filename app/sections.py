@@ -71,6 +71,18 @@ class SectionsMixin:
         r = self._row(p, "Couleur de fond :")
         self._color_btn(r, "bg_color")
 
+        f = tk.Frame(p, bg=C_SECTION)
+        f.pack(fill="x", padx=10, pady=(2, 4))
+        tk.Checkbutton(
+            f, text="Fond transparent (damier)",
+            bg=C_SECTION, fg=C_DIM,
+            selectcolor=C_BG,
+            activebackground=C_SECTION,
+            variable=self.bg_transparent,
+            command=self._schedule_redraw,
+            font=("Segoe UI", 9),
+        ).pack(anchor="w")
+
     def _set_format(self, w: int, h: int):
         self.canvas_w.set(w)
         self.canvas_h.set(h)
