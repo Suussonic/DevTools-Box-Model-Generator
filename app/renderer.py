@@ -186,8 +186,7 @@ class BoxModelRenderer:
                 pt, pr, pb, pl,
             )
 
-        # Convertir RGBA → RGB pour la compatibilité PNG/JPEG
-        return img.convert("RGB")
+        return img
 
     def _draw_labels(
         self, draw, state,

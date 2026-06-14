@@ -186,6 +186,9 @@ class BoxModelApp(UIHelpersMixin, SectionsMixin):
 
         try:
             img = self._renderer.render(self, W, H)
+            # Si fond opaque, convertir en RGB pour réduire la taille du fichier
+            if not self.bg_transparent.get():
+                img = img.convert("RGB")
             img.save(path, "PNG", optimize=True)
             messagebox.showinfo(
                 "Export réussi",
